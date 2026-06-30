@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="interview-header">
+    <div>
+        <p class="eyebrow">{{ interview.difficulty }} Interview</p>
+        <h1>{{ interview.role }}</h1>
+    </div>
+    <div class="meta-row">
+        {% for skill in interview.skills %}
+            <span>{{ skill }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<form class="question-list" action="{{ url_for('submit_interview', interview_id=interview.id) }}" method="post">
+    {% for question in interview.questions %}
+        <article class="question-card">
+            <div class="question-heading">
+                <span class="question-number">Question {{ loop.index }}</span>
+                <span class="skill-tag">{{ question.skill }}</span>
+            </div>
+            <h2>{{ question.text }}</h2>
+            <label for="answer_{{ question.id }}">Answer</label>
+            <textarea id="answer_{{ question.id }}" name="answer_{{ question.id }}" rows="7" placeholder="Type your answer here"></textarea>
+            <div class="textarea-footer">
+                <span data-count-for="answer_{{ question.id }}">0 words</span>
+            </div>
+        </article>
+    {% endfor %}
+
+    <div class="action-row">
+        <a class="secondary-button" href="{{ url_for('index') }}">Cancel</a>
+        <button class="primary-button" type="submit">Submit Answers</button>
+    </div>
+</form>
+{% endblock %}

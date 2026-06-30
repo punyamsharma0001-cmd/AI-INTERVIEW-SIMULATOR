@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="report-hero">
+    <div>
+        <p class="eyebrow">Final Report</p>
+        <h1>{{ interview.role }}</h1>
+        <p class="lede">{{ interview.user.name }} · {{ interview.difficulty }}</p>
+    </div>
+    <div class="overall-score">
+        <span>{{ report.overall }}%</span>
+        <small>Overall Score</small>
+    </div>
+</section>
+
+<section class="report-grid">
+    <div class="score-panel">
+        <h2>Score Breakdown</h2>
+        <div class="bar-list">
+            {% for item in report.bars %}
+                <div class="bar-row">
+                    <div class="bar-label">
+                        <span>{{ item.label }}</span>
+                        <strong>{{ item.score }}/10</strong>
+                    </div>
+                    <div class="bar-track" aria-label="{{ item.label }} score">
+                        <div class="bar-fill" data-percent="{{ item.percent }}"></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="score-panel">
+        <h2>Session</h2>
+        <dl class="session-list">
+            <div>
+                <dt>Questions</dt>
+                <dd>{{ interview.questions|length }}</dd>
+            </div>
+            <div>
+                <dt>Average</dt>
+                <dd>{{ report.average }}/10</dd>
+            </div>
+            <div>
+                <dt>Status</dt>
+                <dd>{{ interview.status|replace("_", " ")|title }}</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+<section class="feedback-section">
+    <div class="section-heading">
+        <h2>Question Feedback</h2>
+        <a class="secondary-button" href="{{ url_for('index') }}">New Interview</a>
+    </div>
+
+    <div class="feedback-list">
+        {% for question in interview.questions %}
+            <article class="feedback-card">
+                <div class="question-heading">
+                    <span class="question-number">Question {{ loop.index }}</span>
+                    <span class="score-badge">{{ question.score.score }}/10</span>
+                </div>
+                <h3>{{ question.text }}</h3>
+                <div class="answer-block">
+                    <h4>Your Answer</h4>
+                    <p>{{ question.answer.text or "No answer submitted." }}</p>
+                </div>
+                <div class="feedback-columns">
+                    <div>
+                        <h4>Strengths</h4>
+                        <p>{{ question.score.strengths }}</p>
+                    </div>
+                    <div>
+                        <h4>Weaknesses</h4>
+                        <p>{{ question.score.weaknesses }}</p>
+                    </div>
+                    <div>
+                        <h4>Correct Answer</h4>
+                        <p>{{ question.score.correct_answer }}</p>
+                    </div>
+                    <div>
+                        <h4>Improvement Tips</h4>
+                        <p>{{ question.score.improvement_tips }}</p>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

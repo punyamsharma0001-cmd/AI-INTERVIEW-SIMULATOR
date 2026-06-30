@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ app_name }}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+    <body>
+        <div class="app-shell">
+            <header class="topbar">
+                <a class="brand" href="{{ url_for('index') }}">
+                    <span class="brand-mark">AI</span>
+                    <span>{{ app_name }}</span>
+                </a>
+                <nav class="topnav" aria-label="Primary">
+                    <a href="{{ url_for('index') }}">New Interview</a>
+                </nav>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack" role="status">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <main>
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+
+        <footer class="footer">
+            <span>{{ current_year }}</span>
+            <span>SQLite + Flask + AI-ready services</span>
+        </footer>
+
+        <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    </body>
+</html>

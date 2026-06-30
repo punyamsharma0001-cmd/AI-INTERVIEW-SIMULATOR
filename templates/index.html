@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="workspace-grid">
+    <div class="intro-panel">
+        <p class="eyebrow">MVP Interview Flow</p>
+        <h1>Practice a focused technical interview.</h1>
+        <p class="lede">Choose a target role, select the skills to test, and start a scored interview session.</p>
+    </div>
+
+    <form class="setup-panel" action="{{ url_for('start_interview') }}" method="post">
+        <div class="form-row">
+            <label for="candidate_name">Candidate</label>
+            <input id="candidate_name" name="candidate_name" type="text" placeholder="Your name">
+        </div>
+
+        <div class="form-row">
+            <label for="role">Role</label>
+            <select id="role" name="role" required>
+                <option value="">Choose role</option>
+                <option>Software Engineer</option>
+                <option>Backend Developer</option>
+                <option>Full Stack Developer</option>
+                <option>Data Analyst</option>
+                <option>DevOps Engineer</option>
+                <option value="__custom__">Custom role</option>
+            </select>
+            <input class="hidden-field" id="custom_role" name="custom_role" type="text" placeholder="Enter custom role">
+        </div>
+
+        <fieldset class="form-row">
+            <legend>Skills</legend>
+            <div class="skill-grid">
+                {% for skill in ["Python", "Java", "SQL", "Flask", "REST APIs", "OOP", "Problem Solving"] %}
+                    <label class="choice-pill">
+                        <input type="checkbox" name="skills" value="{{ skill }}">
+                        <span>{{ skill }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+            <input id="custom_skill" name="custom_skill" type="text" placeholder="Add custom skills, separated by commas">
+        </fieldset>
+
+        <fieldset class="form-row">
+            <legend>Difficulty</legend>
+            <div class="segmented-control">
+                {% for level in ["Easy", "Medium", "Hard"] %}
+                    <label>
+                        <input type="radio" name="difficulty" value="{{ level }}" {% if level == "Easy" %}checked{% endif %}>
+                        <span>{{ level }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </fieldset>
+
+        <button class="primary-button" type="submit">
+            <span>Start Interview</span>
+        </button>
+    </form>
+</section>
+{% endblock %}
